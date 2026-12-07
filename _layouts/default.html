@@ -22,7 +22,7 @@
 </main>
 <script>
 // Tag log category cells and tint signed numbers.
-const chip = {"사용자":"user","뉴스":"news","알림":"alert","Claude":"claude"};
+const chip = {"매매":"user","시세":"alert","뉴스":"news","판단":"claude"};
 document.querySelectorAll("td").forEach(td => {
   const t = td.textContent.trim();
   if (chip[t]) td.innerHTML = `<span class="chip ${chip[t]}">${t}</span>`;

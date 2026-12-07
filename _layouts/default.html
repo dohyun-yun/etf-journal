@@ -27,6 +27,24 @@ document.querySelectorAll("td").forEach(td => {
   const t = td.textContent.trim();
   if (chip[t]) td.innerHTML = `<span class="chip ${chip[t]}">${t}</span>`;
 });
+// Log pages: "### 15:15 매매" headings become timeline cards.
+document.querySelectorAll(".is-log h3").forEach(h => {
+  const m = h.textContent.trim().match(/^(\d{1,2}:\d{2})\s+(\S+)/);
+  if (!m) return;
+  const item = document.createElement("section");
+  item.className = "entry " + (chip[m[2]] || "");
+  item.innerHTML = `<div class="when">${m[1]}</div><div class="body"><div class="head"><span class="chip ${chip[m[2]] || ""}">${m[2]}</span></div></div>`;
+  const body = item.querySelector(".body");
+  let n = h.nextElementSibling;
+  while (n && !/^H[1-3]$/.test(n.tagName)) { const next = n.nextElementSibling; body.appendChild(n); n = next; }
+  h.replaceWith(item);
+});
+document.querySelectorAll(".is-log .entry").forEach((e, i, all) => {
+  if (!e.previousElementSibling?.classList.contains("entry")) {
+    const tl = document.createElement("div"); tl.className = "timeline"; e.before(tl);
+    let x = e; while (x && x.classList?.contains("entry")) { const nx = x.nextElementSibling; tl.appendChild(x); x = nx; }
+  }
+});
 document.querySelectorAll("table").forEach(t => {
   const w = document.createElement("div"); w.className = "scroll";
   t.parentNode.insertBefore(w, t); w.appendChild(t);
